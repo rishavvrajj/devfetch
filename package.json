@@ -1,5 +1,5 @@
 {
-  "name": "devfetch",
+  "name": "@rishavvrajj/devfetch",
   "version": "0.1.1",
   "description": "Fast, beautiful CLI overview of your developer environment, project, Git state, and local security hygiene.",
   "type": "module",
@@ -27,7 +27,7 @@
     "bun"
   ],
   "bin": {
-    "devfetch": "./dist/cli.js"
+    "devfetch": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -41,7 +41,7 @@
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
     "dev": "bun run src/cli.ts",
@@ -50,11 +50,15 @@
     "compile": "bun build ./src/cli.ts --compile --outfile devfetch",
     "test": "bun test",
     "check": "bun run typecheck && bun run test && bun run build",
-    "prepublishOnly": "bun run build && bun run test"
+    "prepublishOnly": "bun run build && bun run test",
+    "publish:npm": "npm publish --registry https://registry.npmjs.org/",
+    "publish:github": "npm publish --registry https://npm.pkg.github.com"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "@types/node": "^26.6.7",
+    "@types/react": "^18.3.0",
+    "ink-testing-library": "^4.0.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {
